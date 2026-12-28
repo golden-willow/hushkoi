@@ -1,0 +1,14 @@
+/.local/
+/.venv/
+/models/
+/exports/
+/samples/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.py[cod]
+*.pdf
+*.zip
+*.onnx*
+*.safetensors
+.env*

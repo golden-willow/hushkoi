@@ -1,0 +1,39 @@
+name: Synthetic document tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Also download and test the pinned Privacy Filter
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic:
+    strategy:
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - name: Install Linux OCR
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
+      - name: Prepare locked environment
+        run: ./scripts/setup.sh --skip-model
+      - name: Run synthetic suite
+        run: .venv/bin/python -m pytest -q
+      - name: Download model and run real-model tests offline
+        if: runner.os == 'macOS' && github.event_name == 'workflow_dispatch' && inputs.model
+        run: |
+          .venv/bin/python -m hushkoi.model download
+          /usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network*)' /usr/bin/env HUSHKOI_TEST_MODEL=1 .venv/bin/python -m pytest -q

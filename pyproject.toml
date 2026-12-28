@@ -1,0 +1,28 @@
+[project]
+name = "hushkoi"
+version = "0.1.0"
+description = "Local-first review and sanitization for sensitive PDF documents"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = [
+  "fastapi>=0.136,<1",
+  "uvicorn>=0.43,<1",
+  "pymupdf>=1.27.2.3,<2",
+  "pillow>=12.2,<13",
+  "regex>=2026.4.4,<2027",
+  "onnxruntime>=1.24,<2",
+  "tokenizers>=0.22,<1",
+  "numpy>=2.4,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "httpx>=0.28,<1", "pypdf>=6.10,<7", "qrcode>=8,<9"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

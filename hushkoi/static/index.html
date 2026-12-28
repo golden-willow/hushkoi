@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Hushkoi · Document workspace</title>
+  <link rel="icon" href="/assets/koi.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="topbar">
+    <div class="brand">
+      <img alt="" src="/assets/koi.svg" width="43" height="43">
+      <div><strong>Hushkoi</strong><span>Keep the context. Hide the details.</span></div>
+    </div>
+    <nav id="navigation" aria-label="Workflow"></nav>
+    <div class="top-actions">
+      <span class="local-pill"><i></i> Local workspace</span>
+      <button class="icon-button" type="button" data-action="theme" id="theme" aria-label="Change color theme"></button>
+      <button class="icon-button" type="button" data-action="settings" id="settings" aria-label="Detection settings"></button>
+    </div>
+  </header>
+  <main id="main" class="main">
+    <section class="workspace-head">
+      <div><h1 id="heading">Document workspace</h1><p id="subheading">Sanitize sensitive PDFs before sharing them with an AI assistant.</p></div>
+      <div class="workspace-actions" id="workspace-actions"></div>
+    </section>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <div id="review-workspace" class="workspace">
+      <aside class="panel documents" aria-labelledby="documents-heading">
+        <div class="panel-title"><h2 id="documents-heading">Documents</h2><span id="document-count" class="count">0</span></div>
+        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Add PDFs. You can also drop files here."></div>
+        <div id="document-list" class="document-list"></div>
+        <div id="batch" class="batch"></div>
+      </aside>
+      <section id="preview-panel" class="panel preview" aria-label="Document preview">
+        <div id="preview-toolbar" class="preview-toolbar"></div>
+        <div id="canvas" class="canvas"></div>
+        <div id="preview-footer" class="preview-footer"></div>
+      </section>
+      <aside id="inspector" class="panel inspector" aria-label="Sensitive information"></aside>
+    </div>
+    <section id="export-workspace" class="export-workspace" hidden aria-label="Export workspace"></section>
+  </main>
+  <footer class="statusbar" id="statusbar"></footer>
+  <input type="file" id="files" accept=".pdf,application/pdf" multiple hidden>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
